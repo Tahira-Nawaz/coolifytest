@@ -1,7 +1,20 @@
 services:
   nginx:
     image: nginx:alpine
-    container_name: aix-test-nginx
     restart: unless-stopped
     expose:
       - "80"
+
+  whoami:
+    image: traefik/whoami:latest
+    restart: unless-stopped
+    expose:
+      - "80"
+
+  http-echo:
+    image: hashicorp/http-echo:1.0.0
+    restart: unless-stopped
+    command:
+      - "-text=Hello from AIX Workspace!"
+    expose:
+      - "5678"

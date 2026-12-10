@@ -1,0 +1,7 @@
+services:
+  nginx:
+    image: nginx:alpine
+    container_name: aix-test-nginx
+    restart: unless-stopped
+    expose:
+      - "80"
